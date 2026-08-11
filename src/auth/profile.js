@@ -103,7 +103,6 @@ window.handleChangePlayer = function () {
     localStorage.removeItem('miyaza_foundObjects')
     // Paliers & préférences (ajoutés avec le système de settings/milestones)
     localStorage.removeItem('miyaza_milestonesShown')
-    localStorage.removeItem('miyaza_music')
     localStorage.removeItem('miyaza_badge')
     localStorage.removeItem('miyaza_theme')
 

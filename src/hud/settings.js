@@ -1,9 +1,12 @@
 import { state } from '../state/gameState.js'
 import { afficherPseudo } from '../auth/profile.js'
-import { toggleAllSounds, getMuted, nextTrack, prevTrack, getCurrentTrackLabel } from '../utils/sound.js'
+import { toggleAllSounds, getMuted } from '../utils/sound.js'
 
 // ── Seuils de déblocage (synchronisés avec milestones.js) ──
 const UNLOCK = { music: 5, avatar: 10, badge: 15, theme: 20 }
+
+// ── Playlist externe (facultative, ouverte dans un nouvel onglet) ──
+const PLAYLIST_URL = 'https://youtu.be/G8M8WJ10ITU?si=rA43p7hfYqpauv3P'
 
 const BADGES = [
     { key: 'explorateur', label: '<img src="/assets/map.svg" class="badge-icon" alt="" /> Explorateur' },
@@ -117,7 +120,6 @@ function sectionWrap(id, emoji, label, threshold, score, contentHTML) {
 
 function buildMusicSection(score) {
     const on = !getMuted()
-    const label = getCurrentTrackLabel()
     const content = `
         <div class="settings-toggle-row">
             <span class="settings-toggle-label">Musique d'ambiance</span>
@@ -125,10 +127,10 @@ function buildMusicSection(score) {
                 ${on ? '🔊 Activée' : '🔇 Désactivée'}
             </button>
         </div>
-        <div class="settings-track-row">
-            <button class="track-nav-btn" id="track-prev">‹</button>
-            <span class="track-label" id="track-label">${label}</span>
-            <button class="track-nav-btn" id="track-next">›</button>
+        <div class="settings-playlist-row">
+            <a class="settings-toggle-btn toggle-off settings-playlist-link" id="playlist-link" href="${PLAYLIST_URL}" target="_blank" rel="noopener noreferrer">
+                Écouter une playlist ↗
+            </a>
         </div>
     `
     return sectionWrap('music', '<img src="/assets/musique.svg" class="settings-icon-svg" alt="" />', "Musique d'ambiance", UNLOCK.music, score, content)
@@ -214,20 +216,8 @@ function wireMusicSection() {
         btn.className = `settings-toggle-btn ${enabled ? 'toggle-on' : 'toggle-off'}`
     })
 
-    document.getElementById('track-prev')?.addEventListener('click', (e) => {
+    document.getElementById('playlist-link')?.addEventListener('click', (e) => {
         e.stopPropagation()
-        prevTrack()
-    })
-
-    document.getElementById('track-next')?.addEventListener('click', (e) => {
-        e.stopPropagation()
-        nextTrack()
-    })
-
-    // Mise à jour du label quand la piste change (flèches ou auto-avance)
-    window.addEventListener('miyaza:trackchange', () => {
-        const labelEl = document.getElementById('track-label')
-        if (labelEl) labelEl.textContent = getCurrentTrackLabel()
     })
 }
 
