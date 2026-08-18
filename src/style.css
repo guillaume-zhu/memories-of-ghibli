@@ -19,6 +19,9 @@ body {
   width: 100%;
   height: 100%;
   outline: none;
+  /* Laisse nos gestes tactiles (rotation/pincement) gérer le canvas sans
+     que le navigateur ne déclenche son propre scroll/zoom natif en même temps. */
+  touch-action: none;
 }
 
 .debug-panel {

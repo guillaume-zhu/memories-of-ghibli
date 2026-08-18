@@ -54,32 +54,90 @@ export class RotationControls {
 
     window.addEventListener("mousemove", (event) => {
       if (!this.isDragging) return
-
-      if (event.movementX !== 0 || event.movementY !== 0) {
-        this.hasMoved = true
-      }
-
-      const absX = Math.abs(event.movementX)
-      const absY = Math.abs(event.movementY)
-
-      let deltaX = 0
-      let deltaY = 0
-
-      if (absX > absY) {
-        deltaX = event.movementX
-      } else {
-        deltaY = event.movementY
-      }
-
-      this.targetRotation.y -= deltaX * this.rotationSpeed
-      this.targetRotation.x -= deltaY * this.rotationSpeed
-
-      this.targetRotation.y = Math.max(this.minYaw, Math.min(this.maxYaw, this.targetRotation.y))
-      this.targetRotation.x = Math.max(
-        this.minPitch,
-        Math.min(this.maxPitch, this.targetRotation.x),
-      )
+      this.applyDelta(event.movementX, event.movementY)
     })
+
+    // ── Équivalent tactile (un seul doigt = glisser pour faire tourner la caméra) ──
+    // Mêmes vitesse/limites que la souris via applyDelta : le comportement visuel
+    // est identique, seule la source du geste change.
+    let lastTouchX = 0
+    let lastTouchY = 0
+
+    window.addEventListener(
+      "touchstart",
+      (event) => {
+        if (event.touches.length !== 1) {
+          // Un 2e doigt est posé (pincement/zoom) → on ne touche plus à la rotation
+          // jusqu'au prochain geste à un seul doigt, pour éviter un saut de caméra.
+          this.isDragging = false
+          return
+        }
+        this.isDragging = true
+        this.hasMoved = false
+        lastTouchX = event.touches[0].clientX
+        lastTouchY = event.touches[0].clientY
+      },
+      { passive: true },
+    )
+
+    window.addEventListener(
+      "touchend",
+      () => {
+        this.isDragging = false
+      },
+      { passive: true },
+    )
+
+    window.addEventListener(
+      "touchcancel",
+      () => {
+        this.isDragging = false
+      },
+      { passive: true },
+    )
+
+    window.addEventListener(
+      "touchmove",
+      (event) => {
+        if (!this.isDragging || event.touches.length !== 1) return
+
+        const touch = event.touches[0]
+        const movementX = touch.clientX - lastTouchX
+        const movementY = touch.clientY - lastTouchY
+        lastTouchX = touch.clientX
+        lastTouchY = touch.clientY
+
+        this.applyDelta(movementX, movementY)
+      },
+      { passive: true },
+    )
+  }
+
+  applyDelta(movementX, movementY) {
+    if (movementX !== 0 || movementY !== 0) {
+      this.hasMoved = true
+    }
+
+    const absX = Math.abs(movementX)
+    const absY = Math.abs(movementY)
+
+    let deltaX = 0
+    let deltaY = 0
+
+    if (absX > absY) {
+      deltaX = movementX
+    } else {
+      deltaY = movementY
+    }
+
+    this.targetRotation.y -= deltaX * this.rotationSpeed
+    this.targetRotation.x -= deltaY * this.rotationSpeed
+
+    this.targetRotation.y = Math.max(this.minYaw, Math.min(this.maxYaw, this.targetRotation.y))
+    this.targetRotation.x = Math.max(
+      this.minPitch,
+      Math.min(this.maxPitch, this.targetRotation.x),
+    )
   }
 
   startSmoothing() {

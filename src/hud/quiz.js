@@ -84,6 +84,7 @@ window.finishSequenceWithTrophy = function () {
 // ── Gestionnaire de pile de toasts ──
 const _toastStack = []
 const TOAST_STEP = 82    // px — hauteur toast (64px) + gap (18px)
+const MAX_VISIBLE_TOASTS = 3 // évite qu'une pile trop haute ne sorte du bas de l'écran sur mobile
 
 function _getToastBaseTop() {
     // Ancre dynamiquement sous la player card (top-right HUD)
@@ -102,7 +103,28 @@ function _reflowToasts() {
     })
 }
 
+// Retire un toast de la pile (recalcule immédiatement les positions restantes),
+// puis le sort du DOM une fois son animation de sortie terminée.
+function _dismissToast(toast) {
+    const idx = _toastStack.indexOf(toast)
+    if (idx !== -1) _toastStack.splice(idx, 1)
+
+    toast.classList.remove('trophy-visible')
+    toast.classList.add('trophy-hide')
+    _reflowToasts()
+
+    setTimeout(() => {
+        toast.remove()
+    }, 500)
+}
+
 export function showTrophyNotification() {
+    // Pile déjà pleine (ex. plusieurs objets trouvés très rapidement sur mobile) :
+    // on retire le plus ancien plutôt que de laisser la pile dépasser l'écran.
+    if (_toastStack.length >= MAX_VISIBLE_TOASTS) {
+        _dismissToast(_toastStack[0])
+    }
+
     const toast = document.createElement('div')
     toast.className = 'trophy-notification'
     toast.innerHTML = `
@@ -126,15 +148,7 @@ export function showTrophyNotification() {
     })
 
     setTimeout(() => {
-        toast.classList.remove('trophy-visible')
-        toast.classList.add('trophy-hide')
-        setTimeout(() => {
-            // Retirer de la pile et recalculer les positions
-            const idx = _toastStack.indexOf(toast)
-            if (idx !== -1) _toastStack.splice(idx, 1)
-            toast.remove()
-            _reflowToasts()
-        }, 500)
+        _dismissToast(toast)
     }, 3500)
 }
 

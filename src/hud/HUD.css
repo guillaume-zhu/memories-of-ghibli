@@ -8,9 +8,9 @@
 
 @font-face {
     font-family: "Police-Ghibli";
-    /* Le nom que tu choisiras pour l'utiliser plus tard */
-    src: url("/fonts/AvantGarde-Medium.otf") format("opentype");
-    /* Vérifie bien le chemin et le format */
+    /* Toutes les règles du site référencent "Police-Ghibli" par son nom :
+       changer uniquement ce fichier suffit à mettre à jour la police partout. */
+    src: url("/fonts/texgyreadventor-bold.otf") format("opentype");
     font-weight: normal;
     font-style: normal;
 }
@@ -20,6 +20,7 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
+    height: 100dvh; /* ignoré si non supporté → 100vh reste actif */
     margin: 0;
     background-size: cover;
     font-family: "Police-Ghibli", sans-serif;
@@ -42,6 +43,13 @@ body {
     position: absolute;
     left: 30px;
     top: 30px;
+}
+
+@media (max-width: 600px) {
+    .icon-left {
+        left: calc(14px + env(safe-area-inset-left, 0px));
+        top: calc(14px + env(safe-area-inset-top, 0px));
+    }
 }
 
 /* ── Volume toggle button (top-left) ── */
@@ -78,6 +86,13 @@ body {
     height: auto;
     right: 40px;
     top: 30px;
+}
+
+@media (max-width: 600px) {
+    .icon-right {
+        right: calc(14px + env(safe-area-inset-right, 0px));
+        top: calc(14px + env(safe-area-inset-top, 0px));
+    }
 }
 
 .player-hud {
@@ -185,6 +200,16 @@ body {
     flex-shrink: 0;
 }
 
+@media (max-width: 600px) {
+    /* Un pseudo long (jusqu'à 20 caractères) ne doit pas élargir la player card
+       au point de chevaucher le bouton volume à gauche sur petit écran. */
+    .header-pseudo {
+        max-width: 90px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
 .change-player-btn {
     background: none;
     border: 2px solid #000;
@@ -212,7 +237,7 @@ body {
     right: -320px;
     top: 110px;
     /* valeur initiale — JS override via style.top */
-    width: 260px;
+    width: min(260px, calc(100vw - 32px));
     background: var(--bg-color);
     backdrop-filter: blur(12px);
     border: 2px solid #000;
@@ -231,6 +256,12 @@ body {
 
 .trophy-notification.trophy-visible {
     right: 40px;
+}
+
+@media (max-width: 600px) {
+    .trophy-notification.trophy-visible {
+        right: calc(16px + env(safe-area-inset-right, 0px));
+    }
 }
 
 .trophy-notification.trophy-hide {
@@ -277,19 +308,38 @@ body {
     font-size: 1.1rem;
 }
 
+/* Viewport bas (laptop 1366×768, mobile paysage, clavier virtuel) : les 5 puces
+   avec 40px de marge de chaque côté peuvent dépasser une hauteur d'écran réduite.
+   On ne touche qu'à l'espacement, jamais à la taille/couleur/police. */
+@media (max-height: 820px) {
+    .rules li {
+        margin-bottom: 20px;
+        margin-top: 20px;
+    }
+}
+
 /* La Card Principale */
 .quiz-container {
     background: rgba(255, 255, 255, 0.4);
     backdrop-filter: blur(10px);
     border: var(--border-width) solid var(--border-color);
     border-radius: 40px;
-    padding: 40px;
-    width: 800px;
+    /* Fluide : identique à 40px dès que le viewport atteint ~800px, ne rétrécit
+       qu'en dessous — aucun changement sur desktop/laptop. */
+    padding: clamp(20px, 5vw, 40px);
+    width: min(800px, 92vw);
+    /* Permet un scroll interne plutôt qu'un débordement coupé sur les viewports
+       bas (mobile paysage, laptop 1366×768, textes longs). */
+    max-height: 90vh;
+    overflow-y: auto;
     text-align: center;
 }
 
 .quiz-title {
-    font-size: 28px;
+    /* Reste à 28px (1.75rem) sur tout écran ≥560px de large, identique à avant ;
+       ne rétrécit qu'en dessous, jusqu'à 1.15rem, pour limiter la hauteur occupée
+       par le titre fixe du quiz sur mobile étroit. */
+    font-size: clamp(1.15rem, 5vw, 1.75rem);
     font-weight: bold;
     margin-bottom: 30px;
     text-transform: uppercase;
@@ -476,6 +526,7 @@ body {
     left: 0;
     width: 100vw;
     height: 100vh;
+    height: 100dvh; /* ignoré si non supporté → 100vh reste actif */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -538,6 +589,15 @@ body {
     border-radius: 20px;
     padding: 16px;
     box-shadow: 4px 4px 0px var(--border-color);
+}
+
+@media (max-width: 600px) {
+    /* Poster + colonne de texte côte à côte laissent trop peu de place au texte
+       une fois le conteneur compressé sur mobile → on empile verticalement. */
+    .film-bloc {
+        flex-direction: column;
+        align-items: center;
+    }
 }
 
 #film-poster {
@@ -783,6 +843,7 @@ body {
     inset: 0;
     width: 100vw;
     height: 100vh;
+    height: 100dvh; /* ignoré si non supporté → 100vh reste actif */
     background: var(--bg-color);
     display: flex;
     justify-content: center;
@@ -855,6 +916,44 @@ body {
     display: inline-block;
 }
 
+#launch-btn {
+    margin-top: 20px;
+}
+
+/* Filet de sécurité sur viewport bas : le logo reste visible pendant le
+   poème, donc on resserre le logo et le texte pour que le bouton reste
+   toujours visible sans scroll, même sur un très petit écran en hauteur. */
+@media (max-height: 700px) {
+    .loader-logo {
+        width: 220px;
+        margin-bottom: 12px;
+    }
+
+    #intro-narrative {
+        margin: 12px auto 16px;
+    }
+
+    #intro-narrative p {
+        font-size: 1.05rem;
+        line-height: 1.5;
+    }
+
+    #intro-narrative .narrative-spacer {
+        height: 0.35em;
+    }
+
+    #launch-btn {
+        margin-top: 10px;
+    }
+}
+
+@media (max-height: 560px) {
+    .loader-logo {
+        width: 140px;
+        margin-bottom: 8px;
+    }
+}
+
 /* Classe pour faire disparaître le loader */
 .loader-hidden {
     opacity: 0;
@@ -890,6 +989,10 @@ body {
     flex-direction: column;
     align-items: center;
     animation: milestonePopIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Garde-fou : les textes de palier actuels sont courts et ne débordent pas,
+       mais on sécurise pour un viewport bas ou un texte plus long à l'avenir. */
+    max-height: 85vh;
+    overflow-y: auto;
 }
 
 @keyframes milestonePopIn {
@@ -1087,8 +1190,8 @@ body {
     }
 
     .milestone-tooltip {
-        top: 20px;
-        right: 10px;
+        top: calc(20px + env(safe-area-inset-top, 0px));
+        right: calc(10px + env(safe-area-inset-right, 0px));
     }
 }
 
@@ -1141,7 +1244,10 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    /* max() garde 20px partout par défaut ; ne grandit que si la zone sûre
+       (encoche, barre de gestes) est plus large — aucun effet hors mobile. */
+    padding: max(20px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px))
+        max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
 }
 
 .settings-modal {
@@ -1418,6 +1524,14 @@ body {
         box-shadow 0.12s ease;
 }
 
+@media (max-width: 380px) {
+    /* 3 thèmes × 100px + gaps dépasse la largeur utile des tout petits écrans ;
+       flex-wrap gère déjà le repli sans casser, ceci évite juste un repli inutile. */
+    .settings-theme-option {
+        min-width: 84px;
+    }
+}
+
 .settings-theme-option:hover {
     transform: translateY(-3px);
     box-shadow: 4px 5px 0px #000;
@@ -1496,4 +1610,23 @@ body {
     height: 1.5rem;
     vertical-align: middle;
     margin-right: 6px;
+}
+
+/* ═══════════════════════════════════════════════
+   FOCUS CLAVIER — visible, cohérent avec les effets de survol existants
+═══════════════════════════════════════════════ */
+.answer-btn:focus-visible,
+.submit-btn:focus-visible,
+.avatar-card:focus-visible,
+.player-card:focus-visible,
+.settings-toggle-btn:focus-visible,
+.settings-badge-option:focus-visible,
+.settings-theme-option:focus-visible,
+.settings-btn:focus-visible,
+.settings-close:focus-visible,
+.change-player-btn:focus-visible,
+.volume-toggle-btn:focus-visible,
+#film-trailer:focus-visible {
+    outline: 3px solid #3fa7dd;
+    outline-offset: 2px;
 }
