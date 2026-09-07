@@ -181,7 +181,7 @@ export function initGameInterface() {
 // ════════════════════════════════════════════
 // DÉMARRAGE — Vérifier si le joueur a déjà un pseudo
 // ════════════════════════════════════════════
-document.addEventListener('DOMContentLoaded', () => {
+function initializeHUD() {
     // Appliquer les préférences sauvegardées dès le démarrage
     loadSavedTheme()
     loadSavedBadge()
@@ -215,7 +215,13 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('auth-profile').style.display = 'block'
         document.getElementById('loader-progress-group').style.display = 'none'
     }
-})
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeHUD, { once: true })
+} else {
+    initializeHUD()
+}
 
 /* === AUTH LEGACY START ===
 // ════════════════════════════════════════════

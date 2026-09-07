@@ -704,6 +704,8 @@ body {
 #auth-profile {
     width: 100%;
     max-width: 620px;
+    max-height: none;
+    overflow: visible;
     animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     background: transparent;
     border: none;
@@ -849,6 +851,7 @@ body {
     justify-content: center;
     align-items: center;
     z-index: 2000;
+    overflow-y: auto;
     /* Doit être au-dessus de tout */
     transition: opacity 0.8s ease-in-out;
 }
@@ -860,6 +863,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin-block: auto;
 }
 
 .loader-logo {
@@ -867,6 +871,53 @@ body {
     max-width: 100%;
     margin-bottom: 30px;
     object-fit: contain;
+}
+
+@media (max-width: 480px) {
+    #loader-screen {
+        padding-top: max(16px, env(safe-area-inset-top, 0px));
+        padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    }
+
+    .loader-content {
+        width: calc(100% - 32px);
+    }
+
+    .loader-logo {
+        width: min(350px, 80vw);
+        margin-bottom: clamp(18px, 6vw, 30px);
+    }
+
+    #auth-profile .quiz-title {
+        font-size: clamp(1.15rem, 6vw, 1.5rem);
+        margin-bottom: 16px;
+    }
+
+    .auth-profile-subtitle {
+        font-size: clamp(0.9rem, 4.5vw, 1.15rem);
+        margin-bottom: 20px;
+    }
+
+    #auth-profile .avatar-grid {
+        grid-template-columns: repeat(2, 100px);
+        justify-content: center;
+        gap: clamp(10px, 4vw, 16px);
+        margin-bottom: 24px;
+    }
+
+    #auth-profile .auth-form {
+        gap: 12px;
+    }
+
+    #auth-profile .auth-input {
+        padding: 12px 14px;
+        font-size: clamp(0.875rem, 4vw, 1rem);
+    }
+
+    #auth-profile .submit-btn {
+        padding: 11px 20px;
+        font-size: 1rem;
+    }
 }
 
 .loader-bar-container {

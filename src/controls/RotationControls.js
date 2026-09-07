@@ -8,6 +8,9 @@ const _pitchQuat = new THREE.Quaternion()
 const _rightAxis = new THREE.Vector3()
 const _worldUp = new THREE.Vector3(0, 1, 0)
 
+const REFERENCE_WIDTH = 1170
+const RESPONSIVE_HORIZONTAL_LIMIT_FACTOR = 0.035
+
 function lerp(x, y, t) {
   return (1 - t) * x + t * y
 }
@@ -28,16 +31,31 @@ export class RotationControls {
     this.rotationSpeed = 0.003
     this.smoothingFactor = 0.08
 
-    this.minYaw = -Math.PI / 5
-    this.maxYaw = Math.PI / 5
+    this.desktopMinYaw = -Math.PI / 5
+    this.desktopMaxYaw = Math.PI / 5
     this.minPitch = -0.2
     this.maxPitch = 0.2
 
+    this.updateYawLimits()
     this.init()
     this.startSmoothing()
   }
 
+  updateYawLimits() {
+    const missingWidth = Math.max(0, REFERENCE_WIDTH - window.innerWidth)
+    const extraYaw = THREE.MathUtils.degToRad(missingWidth * RESPONSIVE_HORIZONTAL_LIMIT_FACTOR)
+
+    this.minYaw = this.desktopMinYaw - extraYaw
+    this.maxYaw = this.desktopMaxYaw + extraYaw
+
+    this.targetRotation.y = Math.max(this.minYaw, Math.min(this.maxYaw, this.targetRotation.y))
+  }
+
   init() {
+    window.addEventListener("resize", () => {
+      this.updateYawLimits()
+    })
+
     window.addEventListener("mousedown", (event) => {
       if (event.button !== 0) return
       this.isDragging = true
@@ -134,10 +152,7 @@ export class RotationControls {
     this.targetRotation.x -= deltaY * this.rotationSpeed
 
     this.targetRotation.y = Math.max(this.minYaw, Math.min(this.maxYaw, this.targetRotation.y))
-    this.targetRotation.x = Math.max(
-      this.minPitch,
-      Math.min(this.maxPitch, this.targetRotation.x),
-    )
+    this.targetRotation.x = Math.max(this.minPitch, Math.min(this.maxPitch, this.targetRotation.x))
   }
 
   startSmoothing() {
