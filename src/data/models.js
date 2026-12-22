@@ -1,7 +1,7 @@
 export const MODELS_DATA = {
     "avion": {
         filmTmdbId: 149870,
-        imageObjet: "./img/quiz/avion.jpg",
+        imageObjet: "./img/quiz/avion.avif",
         choix: ["Porco Rosso", "Le Vent se lève", "Nausicaä"],
         bonneReponse: "Le Vent se lève",
         anecdote: "Jiro Horikoshi, personnage principal de ce film, était un véritable ingénieur aéronautique japonais qui a réellement existé. Miyazaki à utiliser sa biographie comme miroire pour créer des choses belles sachant qu'elles seront utilisées pour la guerre",
@@ -9,7 +9,7 @@ export const MODELS_DATA = {
     },
     "adriano": {
         filmTmdbId: 11621,
-        imageObjet: "./img/quiz/adriano.webp",
+        imageObjet: "./img/quiz/adriano.avif",
         choix: ["Le Château Ambulant", "Nausicaä", "Porco Rosso"],
         bonneReponse: "Porco Rosso",
         anecdote: "Le personnage de Fio, la jeune ingénieure, était une façon pour Miyazaki de rendre hommage aux femmes qui travaillaient dans l’industrie aéronautique japonaise pendant la guerre",
@@ -25,7 +25,7 @@ export const MODELS_DATA = {
     },
     "bateau-ponyo": {
         filmTmdbId: 12429,
-        imageObjet: "./img/quiz/bateau-ponyo.jpg",
+        imageObjet: "./img/quiz/bateau-ponyo.avif",
         choix: ["Nausicaä", "Le Vent se lève", "Ponyo sur la falaise"],
         bonneReponse: "Ponyo sur la falaise",
         anecdote: "L’équipe a produit environ 170 000 dessins pour ce film, un record pour le studio. Les vagues en particulier ont nécessité 46 000 feuilles de papier pour quelque secondes d'animation.",
@@ -33,7 +33,7 @@ export const MODELS_DATA = {
     },
     "chapeau-paille": {
         filmTmdbId: 8392,
-        imageObjet: "./img/quiz/mugiwara.jpg",
+        imageObjet: "./img/quiz/mugiwara.avif",
         choix: ["Ponyo sur la falaise", "Le Vent se lève", "Nausicaä"],
         bonneReponse: "Le Vent se lève",
         anecdote: "Le titre français Le Vent se lève reprend un vers du poète Paul Valéry : “Le vent se lève… il faut tenter de vivre.” Miyazaki avait lu ce vers des décennies avant de faire le film et attendait le bon momentpour l’honorer.",
@@ -41,7 +41,7 @@ export const MODELS_DATA = {
     },
     "calcifer": {
         filmTmdbId: 4935,
-        imageObjet: "./img/quiz/calcifer.jpg",
+        imageObjet: "./img/quiz/calcifer.avif",
         choix: ["Kiki la petite sorcière", "Nausicaä", "Le Château Ambulant"],
         bonneReponse: "Le Château Ambulant",
         anecdote: "Le démon du feu Calcifer représente, selon Miyazaki, la partie de soi qu’on sacrifie quand on s’engage vraiment pour quelque chose. C’est le coeur littéral d’Hauru la part de lui qu’il a externalisée pour ne pas avoir à la ressentir.",
@@ -49,7 +49,7 @@ export const MODELS_DATA = {
     },
     "chihiro": {
         filmTmdbId: 129,
-        imageObjet: "./img/quiz/chihiro.jpg",
+        imageObjet: "./img/quiz/chihiro.avif",
         choix: ["Le Voyage de Chihiro", "Ponyo sur la falaise", "Mon Voisin Totoro"],
         bonneReponse: "Le Voyage de Chihiro",
         anecdote: "Miyazaki a créé ce film pour la fille d’un ami proche, une enfant de 10 ans qu’il trouvait un peu trop passive et peu curieuse. Il voulait lui offrir une aventure où une fille ordinaire, sans pouvoirs spéciaux, devait se battre avec sa seule volonté.",
@@ -81,7 +81,7 @@ export const MODELS_DATA = {
     },
     "fleche": {
         filmTmdbId: 508883,
-        imageObjet: "./img/quiz/fleche.png",
+        imageObjet: "./img/quiz/fleche.avif",
         choix: ["Princesse Mononoké", "Le Garçon et le Héron", "Nausicaä"],
         bonneReponse: "Le Garçon et le Héron",
         anecdote: "Miyazaki a insisté pour que Mahito utilise un arc traditionnel japonais, le kyūdō, plutôt qu'une arme moderne. C'est un choix symbolique fort : l'arc demande une concentration totale, une posture presque méditative, une précision du corps et de l'esprit que le réalisateur oppose directement à la violence froide et mécanique des avions de combat.",
@@ -89,7 +89,7 @@ export const MODELS_DATA = {
     },
     "kiki": {
         filmTmdbId: 16859,
-        imageObjet: "./img/quiz/kiki.webp",
+        imageObjet: "./img/quiz/kiki.avif",
         choix: ["Nausicaä", "Le Voyage de Chihiro", "Kiki la petite sorcière"],
         bonneReponse: "Kiki la petite sorcière",
         anecdote: "Le roman original de Eiko Kadono est beaucoup plus episodique et léger. Miyazaki a choisi d’approfondir lathématique de la perte de confiance créative, un sujet qui lui tenaitparticulièrement à coeur et qu’il vivait lui-même à cette période.",
@@ -97,7 +97,7 @@ export const MODELS_DATA = {
     },
     "kodama": {
         filmTmdbId: 128,
-        imageObjet: "./img/quiz/kodama.webp",
+        imageObjet: "./img/quiz/kodama.avif",
         choix: ["Princesse Mononoké", "Mon Voisin Totoro", "Le Voyage de Chihiro"],
         bonneReponse: "Princesse Mononoké",
         anecdote: "À sa sortie au Japon, Princesse Mononoké est devenu le film le plus vu de l’histoire du cinéma japonais, un record tenu jusqu’au Voyage de Chihiro. Ce succès a permis au studio de sécuriserson avenir financier pour plusieurs années.",
@@ -145,7 +145,7 @@ export const MODELS_DATA = {
     },
     "pepite-or": {
         filmTmdbId: 129,
-        imageObjet: "./img/quiz/gold.png",
+        imageObjet: "./img/quiz/gold.avif",
         choix: ["Le Voyage de Chihiro", "Porco Rosso", "Le Château Ambulant"],
         bonneReponse: "Le Voyage de Chihiro",
         anecdote: "Miyazaki a décrit Sans-Visage comme une métaphore de la vacuité consumériste : une entité qui n’existe que par ce qu’elle absorbe des autres, incapable d’exister par elle-même. Un portrait peu flatteur de la société de consommation.",
@@ -177,7 +177,7 @@ export const MODELS_DATA = {
     },
     "bonhomme-totoro": {
         filmTmdbId: 8392,
-        imageObjet: "./img/quiz/chibi-totoro.jpg",
+        imageObjet: "./img/quiz/chibi-totoro.avif",
         choix: ["Le Voyage de Chihiro", "Mon Voisin Totoro", "Ponyo sur la falaise"],
         bonneReponse: "Mon Voisin Totoro",
         anecdote: "Selon les équipes du studio, le design de Totoro est en partie né d’une vieille peluche informe que Miyazaki avait gardée depuis l’enfance. Il voulait que la créature évoque immédiatement la sécurité et la douceur du monde de l’enfance.",
@@ -193,7 +193,7 @@ export const MODELS_DATA = {
     },
     "robot": {
         filmTmdbId: 10515,
-        imageObjet: "./img/quiz/robot.png",
+        imageObjet: "./img/quiz/robot.avif",
         choix: ["Le Château dans le Ciel", "Nausicaä", "Le Garçon et le Héron"],
         bonneReponse: "Le Château dans le Ciel",
         anecdote: "Les robots géants gardiens du château s’inspirent des illustrations de guerre du début du XXe siècle.Miyazaki souhaitait qu’ils dégagent à la fois une puissance terrifiante et une mélancolie presque humaine.",
@@ -201,7 +201,7 @@ export const MODELS_DATA = {
     },
     "sceau": {
         filmTmdbId: 12429,
-        imageObjet: "./img/quiz/ponyo-sceau.webp",
+        imageObjet: "./img/quiz/ponyo-sceau.avif",
         choix: ["Le Château Ambulant", "Le Voyage de Chihiro", "Ponyo sur la falaise"],
         bonneReponse: "Ponyo sur la falaise",
         anecdote: "Miyazaki a confié que Ponyo était en partie une façon de se réconcilier avec l’animation après des années de productions épuisantes. Il voulait retrouver le plaisir pur du dessin, sans message trop lourd, juste la joie de mettre des images en mouvement.",
@@ -225,7 +225,7 @@ export const MODELS_DATA = {
     },
     "warawara": {
         filmTmdbId: 508883,
-        imageObjet: "./img/quiz/warawara.webp",
+        imageObjet: "./img/quiz/warawara.avif",
         choix: ["Le Voyage de Chihiro", "Le Garçon et le Héron", "Mon Voisin Totoro"],
         bonneReponse: "Le Garçon et le Héron",
         anecdote: "Le film est truffé de clins d’œils à tous les films précédents de Miyazaki, des formes d’esprits qui rappellent Totoro, des silhouettes d’avions, des espaces labyrinthiques proches de Chihiro. Une sorte de rétrospective déguisée en fiction.",
@@ -241,7 +241,7 @@ export const MODELS_DATA = {
     },
     "chateau-laputa":{
         filmTmdbId: 10515,
-        imageObjet: "./img/quiz/laputa.jpg",
+        imageObjet: "./img/quiz/laputa.avif",
         choix: ["Mon Voisin Totoro", "Le Voyage de Chihiro", "Le Château dans le Ciel"],
         bonneReponse: "Le Château dans le Ciel",
         anecdote: "À sa sortie, le film n'a pas été le grand succès commercial attendu. Sa réputation a grandi au fil des ans, devenant l'un des films cultes du studio et une référence de l'animation.",
