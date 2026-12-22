@@ -3,6 +3,7 @@ import { chargerProgression } from '../data/progression.js'
 import { showAnecdote, handleAnswer } from './quiz.js'
 import { playSound, toggleAllSounds, getMuted } from '../utils/sound.js'
 import '../auth/profile.js' // Importer pour attacher les fonctions globales (profil/auth)
+import { preloadQuizImages } from '../utils/preloadQuizImages.js'
 import { loadSavedTheme, loadSavedBadge } from './settings.js'
 import gsap from 'gsap'
 
@@ -55,6 +56,7 @@ export function checkReadyState() {
 export function onModelsLoaded() {
     state.modelsLoaded = true
     checkReadyState()
+    preloadQuizImages()
 }
 
 // ════════════════════════════════════════════
